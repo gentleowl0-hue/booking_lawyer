@@ -20,7 +20,21 @@
 - **Authentication**: NextAuth.js
 - **Date handling**: date-fns
 
-## Установка и запуск
+## Деплой на Railway 🚂
+
+Для развертывания на Railway следуйте инструкциям в [DEPLOYMENT.md](./DEPLOYMENT.md)
+
+**Быстрый старт:**
+1. Создайте проект на [Railway.app](https://railway.app)
+2. Подключите GitHub репозиторий
+3. Добавьте PostgreSQL базу данных
+4. Настройте переменные окружения (NEXTAUTH_URL, NEXTAUTH_SECRET)
+5. Примените схему БД: `railway run npx prisma db push`
+6. Создайте админа: `railway run npm run seed`
+
+Подробная инструкция в [DEPLOYMENT.md](./DEPLOYMENT.md)
+
+## Локальная установка и запуск
 
 ### 1. Клонируйте репозиторий
 
@@ -160,11 +174,25 @@ npx prisma migrate dev --name migration_name
 
 ## Скрипты
 
+### Разработка
 - `npm run dev` - Запуск в режиме разработки
 - `npm run build` - Сборка для продакшена
 - `npm start` - Запуск продакшен сборки
+- `npm run lint` - Проверка кода
+
+### База данных
 - `npm run seed` - Заполнение базы тестовыми данными
-- `npx prisma studio` - Открыть GUI для базы данных
+- `npm run db:push` - Применить схему Prisma к базе данных
+- `npm run db:studio` - Открыть GUI для базы данных
+- `npm run prisma:generate` - Сгенерировать Prisma Client
+
+### Создание администратора
+```bash
+npx tsx scripts/create-admin.ts <email> <password> [name]
+
+# Пример:
+npx tsx scripts/create-admin.ts admin@example.com SecurePass123 "Admin"
+```
 
 ## Лицензия
 
